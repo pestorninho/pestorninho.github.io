@@ -1,11 +1,6 @@
 <!DOCTYPE html>
 <!--
   Personal academic website - Pedro Afonso Estorninho
-  Purpose: single-page static site, deployed via GitHub Pages (repo: pestorninho.github.io).
-  Dependencies: none (inline CSS, one tiny inline onerror handler for the photo fallback, no external fonts).
-  Photo: save your picture as images/profile.jpg (square crop works best, at least 400x400 px).
-  Until then, a monogram "PE" is shown automatically.
-  To update: edit the text below, commit, push.
 -->
 <html lang="en">
 <head>
@@ -13,10 +8,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pedro Afonso Estorninho</title>
   <script>
-    /* Choose the theme before first paint (no flash).
-       1. A choice saved with the toggle button wins.
-       2. Otherwise by the visitor's local time: dark from 19:00 to 07:59, light from 08:00 to 18:59.
-       Storage may be blocked: fail silently and fall back to the time rule. */
     (function () {
       var theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
@@ -41,8 +32,6 @@
       --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    /* Dark palette: used when the visitor's system prefers dark (unless they chose light with the
-       toggle), or when they chose dark with the toggle. */
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --bg: #141517; --surface: #1c1e21; --fg: #e9e9e5; --muted: #a0a3a8;
@@ -139,18 +128,18 @@
     section { scroll-margin-top: 80px; }
     .lead { font-size: 1.08rem; margin: 0; }
     .lead + .lead { margin-top: 14px; }
-    /* Subsection heading: sentence case, muted colour, with an underline rule that runs a little past the last letter. */
+    /* Subsection heading */
     .subhead {
       display: inline-block; margin: 4px 0 16px; padding: 0 .9em 5px 0;
       font: 650 .9rem/1.3 var(--sans); letter-spacing: .02em; color: var(--muted);
       border-bottom: 2px solid var(--accent);
     }
-    /* Research interests: plain list in two columns */
+    /* Research interests */
     .interests { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; }
     .interests li { margin: 0 0 6px; break-inside: avoid; }
     @media (max-width: 640px) { .interests { columns: 1; } }
 
-    /* paper entry (no box: plain text on the page background) */
+    /* paper entry */
     .paper-title { font: 650 1.05rem/1.4 var(--sans); letter-spacing: -.005em; margin: 0 0 4px; }
     .meta { color: var(--muted); font-size: .92rem; font-family: var(--sans); margin: 0 0 12px; }
     details summary {
@@ -188,7 +177,7 @@
       .topbar nav { gap: 14px; }
       .rows li { grid-template-columns: 1fr; gap: 2px; }
     }
-    /* Phones: the page is short, so keep only name, theme toggle and CV button in the header. */
+    /* Phones */
     @media (max-width: 640px) {
       .topbar nav a:not(.btn-cv) { display: none; }
       .brand { font-size: .95rem; }
@@ -211,7 +200,6 @@
       <a href="#research">Research</a>
       <a href="#presentations">Presentations</a>
       <a href="#teaching">Teaching</a>
-      <!-- Opens the PDF in a new browser tab (no "download" attribute, so the browser displays it). -->
       <a class="btn-cv" href="CV_Pedro_Afonso_Estorninho.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
@@ -222,7 +210,6 @@
   <aside class="sidebar">
     <div class="avatar">
       <span>PE</span>
-      <!-- Put your photo at images/profile.jpg; the monogram shows until then. -->
       <img src="images/profile.jpg" alt="Portrait of Pedro Afonso Estorninho" onerror="this.remove()">
     </div>
     <h1>Pedro Afonso Estorninho</h1>
@@ -241,36 +228,39 @@
       <p class="lead">
         I am a fourth-year PhD student in Economics at Nova SBE, supervised by
         <a href="https://jbduarte.com">João&nbsp;B.&nbsp;Duarte</a>.
-        My research is in macroeconomics, on how fiscal and monetary policy interact
-        when households differ in their exposure to interest rates, housing and debt.
+        My research is in macroeconomics. Particularly, I am focusing my work on the dynamics 
+        of fiscal and monetary policy on household heterogeneity, and on its impact on the 
+        housing and rental markets.
       </p>
       <p class="lead">
         I also teach Principles of Macroeconomics to first-year bachelor's students.
+      </p>
+      <p class="lead">
+        Outside academia, I enjoy my free time reading, on photography, watching movies, playing tennis, and doing sports. I am also a Benfica fan!
       </p>
     </section>
 
     <section id="interests">
       <h2>Research interests</h2>
       <ul class="interests">
-        <li>Fiscal policy</li>
         <li>Monetary policy</li>
-        <li>Housing and mortgages</li>
+        <li>Fiscal policy</li>
+        <li>Housing</li>
         <li>Heterogeneous-agent models</li>
       </ul>
     </section>
 
     <section id="research">
       <h2>Research</h2>
-      <!-- When a paper is published, add a "Published work" subsection (h3.subhead) above this one. -->
       <h3 class="subhead">Work in progress</h3>
       <div class="paper">
         <p class="paper-title">Welfare Effects of Mortgage Support Policies in Response to Inflationary Shocks</p>
-        <p class="meta">November 2026</p>
+        <p class="meta">December 2026</p>
         <details open>
           <summary>Abstract</summary>
           <p>To be added soon.</p>
           <p class="meta" style="margin-top:12px">
-            Keywords: mortgage support, adjustable-rate mortgages, inflation, heterogeneous agents, fiscal-monetary interaction.
+            Keywords: mortgage, adjustable-rate mortgages, inflation, fiscal-monetary interaction.
             JEL: E21, E31, E43, E52, E62, G21.
           </p>
         </details>
@@ -302,7 +292,7 @@
         <li>
           <span class="when">2024 - present</span>
           <span class="what"><strong>Principles of Macroeconomics</strong>
-            <small>BSc, first year, Nova SBE. Teaching assistant, every semester since the first semester of 2024-2025.</small></span>
+            <small>BSc, first year, Nova SBE. Teaching assistant.</small></span>
         </li>
       </ul>
     </section>
@@ -313,8 +303,6 @@
 </div>
 
 <script>
-  /* Theme toggle: flips between light and dark, starting from whatever is currently displayed
-     (saved choice, otherwise the system preference), and remembers the choice. */
   document.getElementById("theme-toggle").addEventListener("click", function () {
     var root = document.documentElement;
     var current = root.getAttribute("data-theme") ||
